@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      - POSTGRES_USER=keycloak
+      - POSTGRES_PASSWORD=keycloak
+      - POSTGRES_DB=keycloak
+      - POSTGRES_PORT=5432
+    ports:
+      - 5432
+    volumes:
+      - keycloak-db-data:/var/lib/postgresql/18/docker
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    command:
+      - start-dev
+    depends_on:
+      - db
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+    ports:
+      - 8080:8080
+volumes:
+  keycloak-db-data:
